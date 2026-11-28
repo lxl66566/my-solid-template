@@ -11,7 +11,6 @@
 // Fast rule-only feedback also runs via oxlint (see .oxlintrc.json); ESLint is
 // kept for the type-aware and Solid-specific rules oxlint can't do yet.
 import js from '@eslint/js';
-import vitest from '@vitest/eslint-plugin';
 import prettier from 'eslint-config-prettier';
 import { importX } from 'eslint-plugin-import-x';
 import { configs as perfectionist } from 'eslint-plugin-perfectionist';
@@ -56,9 +55,7 @@ export default tseslint.config(
   },
   {
     files: ['src/**/*.{test,spec}.{ts,tsx}'],
-    ...vitest.configs.recommended,
     rules: {
-      ...vitest.configs.recommended.rules,
       // Tests legitimately read signals outside tracked scopes.
       'solid/reactivity': 'off',
     },
@@ -87,9 +84,6 @@ export default tseslint.config(
       'import-x/no-unresolved': 'off',
       'no-unassigned-vars': 'off',
       'no-undef': 'off',
-      'no-underscore-dangle': 'off',
-      // --- rules from plugins not loaded in ESLint ---
-      'oxc/no-map-spread': 'off',
       // Import ordering is owned by oxfmt's built-in sortImports (run via
       // `oxfmt`, which executes *after* `eslint --fix` in lint-staged).
       // Perfectionist's sort-imports rules can conflict, so disable the
@@ -98,7 +92,6 @@ export default tseslint.config(
       'perfectionist/sort-imports': 'off',
       'perfectionist/sort-named-imports': 'off',
       'prefer-const': 'error',
-      'promise/always-return': 'off',
     },
   },
   prettier,

@@ -7,10 +7,6 @@ const config: UserConfig = defineConfig({
   build: {
     target: 'esnext',
   },
-  // https://github.com/andi23rosca/solid-markdown/issues/33
-  optimizeDeps: {
-    include: ['solid-markdown > micromark', 'solid-markdown > unified'],
-  },
   plugins: [UnoCSS(), solidPlugin()],
   resolve: { tsconfigPaths: true },
   server: {
