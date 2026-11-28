@@ -6,11 +6,13 @@
 //      floating promises, unsafe `any` leakage, etc.
 //   3. perfectionist + regexp                    — opinionated consistency
 //   4. eslint-plugin-solid (flat/typescript)     — SolidJS reactivity pitfalls
-//   5. eslint-config-prettier                    — disable formatting conflicts
+//   5. @lxl66566/eslint-plugin-import-purity     — import-time side-effect policy
+//   6. eslint-config-prettier                    — disable formatting conflicts
 //
 // Fast rule-only feedback also runs via oxlint (see .oxlintrc.json); ESLint is
 // kept for the type-aware and Solid-specific rules oxlint can't do yet.
 import js from '@eslint/js';
+import importPurity from '@lxl66566/eslint-plugin-import-purity';
 import prettier from 'eslint-config-prettier';
 import { importX } from 'eslint-plugin-import-x';
 import { configs as perfectionist } from 'eslint-plugin-perfectionist';
@@ -51,6 +53,36 @@ export default tseslint.config(
     rules: {
       // SolidJS reactivity & pattern rules — the main reason we lint.
       ...solid.configs['flat/typescript'].rules,
+    },
+  },
+  {
+    // Import-time side effects belong to the entry module; tests run on import.
+    files: ['src/**/*.{js,ts,tsx}'],
+    ignores: ['src/index.tsx', 'src/**/*.{test,spec}.{js,ts,tsx}'],
+    plugins: { '@lxl66566/import-purity': importPurity },
+    rules: {
+      '@lxl66566/import-purity/no-top-level-side-effects': [
+        'error',
+        {
+          allowedCalls: [
+            // Pure JS factories.
+            'Map',
+            'Object.freeze',
+            'Set',
+            'Symbol',
+            'Symbol.for',
+            'URL',
+            'WeakMap',
+            'WeakSet',
+            // Solid factories that need no reactive owner.
+            'createContext',
+            'createSignal',
+            'createStore',
+            'lazy',
+          ],
+          allowSideEffectImports: ['**/*.css'],
+        },
+      ],
     },
   },
   {
