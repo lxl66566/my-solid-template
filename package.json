@@ -23,7 +23,7 @@
     "prepare": "simple-git-hooks"
   },
   "dependencies": {
-    "solid-js": "^1.9.17"
+    "solid-js": "^2.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
